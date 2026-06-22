@@ -1,0 +1,49 @@
+*pinterm.txt*  Pin-numbered terminal manager for Neovim
+
+==============================================================================
+INTRODUCTION                                                *pinterm*
+
+Pinterm manages Neovim terminal buffers with permanent pin numbers. Each
+terminal gets a stable ID that survives buffer reordering, visible in |:ls|
+as `term[N]`.
+
+==============================================================================
+COMMANDS                                                    *pinterm-commands*
+
+:ST [N]         Open or switch to a terminal. With no argument, focuses the
+                lowest-numbered terminal, creating one if none exist. With N,
+                focuses terminal #N, creating a new one if #N doesn't exist.
+                Opens in a vertical split; if the terminal is already visible,
+                focuses its window instead.
+
+:SNT            Always create a new terminal in a vertical split.
+
+:STR [N]        Replace the current buffer with a terminal (no split). With N,
+                uses terminal #N. With no argument, uses the first terminal.
+                Creates a new terminal if none exist.
+
+==============================================================================
+SETUP                                                       *pinterm-setup*
+
+Pinterm sets up automatically when loaded. To configure it manually (e.g.
+when using lazy.nvim with `lazy = true`), call: >lua
+
+    require("pinterm").setup()
+<
+
+==============================================================================
+PIN NUMBERS                                                 *pinterm-pins*
+
+Each terminal is assigned a permanent pin number on creation. The number is
+stored in the buffer variable `b:pinterm_id` and the buffer is renamed to
+`term[N]`, visible in |:ls|: >
+
+    :ls
+      1 %a   "term[1]"   line 1
+      4  a   "term[2]"   line 1
+<
+Pin numbers are never reused within a session. Deleting terminal #1 does not
+renumber terminal #2.
+
+==============================================================================
+vim:tw=78:ts=8:ft=help:norl:
