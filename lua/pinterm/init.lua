@@ -107,15 +107,15 @@ function M.replace_terminal(args)
 end
 
 function M.setup()
-  vim.api.nvim_create_user_command("ST", function(opts)
+  vim.api.nvim_create_user_command("Pt", function(opts)
     M.open_terminal(opts.args)
   end, { nargs = "?", force = true })
 
-  vim.api.nvim_create_user_command("SNT", function()
+  vim.api.nvim_create_user_command("Ptn", function()
     M.new_terminal()
   end, { force = true })
 
-  vim.api.nvim_create_user_command("STR", function(opts)
+  vim.api.nvim_create_user_command("Ptr", function(opts)
     M.replace_terminal(opts.args)
   end, { nargs = "?", force = true })
 end

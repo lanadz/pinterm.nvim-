@@ -10,15 +10,15 @@ as `term[N]`.
 ==============================================================================
 COMMANDS                                                    *pinterm-commands*
 
-:ST [N]         Open or switch to a terminal. With no argument, focuses the
+:Pt [N]         Open or switch to a terminal. With no argument, focuses the
                 lowest-numbered terminal, creating one if none exist. With N,
                 focuses terminal #N, creating a new one if #N doesn't exist.
                 Opens in a vertical split; if the terminal is already visible,
                 focuses its window instead.
 
-:SNT            Always create a new terminal in a vertical split.
+:Ptn            Always create a new terminal in a vertical split.
 
-:STR [N]        Replace the current buffer with a terminal (no split). With N,
+:Ptr [N]        Replace the current buffer with a terminal (no split). With N,
                 uses terminal #N. With no argument, uses the first terminal.
                 Creates a new terminal if none exist.
 

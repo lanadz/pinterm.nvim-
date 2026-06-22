@@ -7,7 +7,7 @@ Each terminal gets a stable ID that survives buffer reordering, visible in `:ls`
 ## Features
 
 - Pin numbers that never change or get reused within a session
-- `:ST N` always means terminal #N, regardless of what else was created or deleted
+- `:Pt N` always means terminal #N, regardless of what else was created or deleted
 - Open in a vertical split, replace in place, or always spawn new — three distinct commands
 - Count-prefixed keymaps: `3<Leader>tt` jumps to terminal #3
 
@@ -17,7 +17,7 @@ Each terminal gets a stable ID that survives buffer reordering, visible in `:ls`
 ```lua
 {
   "yourusername/pinterm.nvim",
-  cmd = { "ST", "SNT", "STR" },
+  cmd = { "Pt", "Ptn", "Ptr" },
   config = function()
     require("pinterm").setup()
   end,
@@ -30,11 +30,11 @@ Or without `setup()` — pinterm auto-configures itself when loaded.
 
 | Command   | Description                                              |
 |-----------|----------------------------------------------------------|
-| `:ST`     | Focus first terminal (or create one)                     |
-| `:ST N`   | Focus terminal #N (or create if it doesn't exist)        |
-| `:SNT`    | Always create a new terminal                             |
-| `:STR`    | Replace current buffer with the first terminal           |
-| `:STR N`  | Replace current buffer with terminal #N                  |
+| `:Pt`     | Focus first terminal (or create one)                     |
+| `:Pt N`   | Focus terminal #N (or create if it doesn't exist)        |
+| `:Ptn`    | Always create a new terminal                             |
+| `:Ptr`    | Replace current buffer with the first terminal           |
+| `:Ptr N`  | Replace current buffer with terminal #N                  |
 
 Pin numbers are visible in `:ls`:
 ```
